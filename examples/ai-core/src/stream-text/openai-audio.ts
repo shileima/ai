@@ -5,7 +5,7 @@ import fs from 'node:fs';
 
 async function main() {
   const result = streamText({
-    model: openai('gpt-4o-audio-preview'),
+    model: openai('gpt-4o-mini-audio-preview'),
     messages: [
       {
         role: 'user',

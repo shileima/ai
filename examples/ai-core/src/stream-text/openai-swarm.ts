@@ -19,7 +19,7 @@ async function main() {
   let activeAgent = agentA;
 
   const result = streamText({
-    model: openai('gpt-4o'),
+    model: openai('gpt-4o-mini'),
     tools: {
       transferToAgentB: tool({
         description: 'Transfer to agent B.',

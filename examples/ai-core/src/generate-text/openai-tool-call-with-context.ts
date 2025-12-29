@@ -5,7 +5,7 @@ import { z } from 'zod';
 
 async function main() {
   const result = await generateText({
-    model: openai('gpt-4o'),
+    model: openai('gpt-4o-mini'),
     tools: {
       weather: tool({
         description: 'Get the weather in a location',

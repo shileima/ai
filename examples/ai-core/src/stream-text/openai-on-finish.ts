@@ -4,7 +4,7 @@ import 'dotenv/config';
 
 async function main() {
   const result = streamText({
-    model: openai('gpt-4o'),
+    model: openai('gpt-4o-mini'),
     prompt: 'Invent a new holiday and describe its traditions.',
     onFinish({ usage, finishReason, text, toolCalls, toolResults, response }) {
       console.log();

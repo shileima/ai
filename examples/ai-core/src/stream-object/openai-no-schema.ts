@@ -4,7 +4,7 @@ import 'dotenv/config';
 
 async function main() {
   const result = streamObject({
-    model: openai('gpt-4o-2024-08-06'),
+    model: openai('gpt-4o-mini-2024-08-06'),
     output: 'no-schema',
     prompt:
       'Generate 3 character descriptions for a fantasy role playing game.',

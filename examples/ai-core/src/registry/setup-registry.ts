@@ -42,8 +42,8 @@ const myOpenAI = customProvider({
       }),
     }),
     // alias model with custom provider options:
-    'gpt-4o-high-reasoning': wrapLanguageModel({
-      model: openai('gpt-4o'),
+    'gpt-4o-mini-high-reasoning': wrapLanguageModel({
+      model: openai('gpt-4o-mini'),
       middleware: defaultSettingsMiddleware({
         settings: {
           providerOptions: {

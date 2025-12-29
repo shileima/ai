@@ -6,7 +6,7 @@ import { yourLogMiddleware } from './your-log-middleware';
 async function main() {
   const result = streamText({
     model: wrapLanguageModel({
-      model: openai('gpt-4o'),
+      model: openai('gpt-4o-mini'),
       middleware: yourLogMiddleware,
     }),
     prompt: 'What cities are in the United States?',

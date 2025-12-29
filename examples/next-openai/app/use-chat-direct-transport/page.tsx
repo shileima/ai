@@ -16,7 +16,7 @@ export default function Chat() {
     transport: {
       sendMessages: async ({ messages, abortSignal }) => {
         const result = streamText({
-          model: openai('gpt-4o'),
+          model: openai('gpt-4o-mini'),
           messages: await convertToModelMessages(messages),
           abortSignal,
         });

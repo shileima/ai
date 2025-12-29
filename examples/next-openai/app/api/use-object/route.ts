@@ -8,7 +8,7 @@ export async function POST(req: Request) {
   const context = await req.json();
 
   const result = streamText({
-    model: 'openai/gpt-4o',
+    model: 'openai/gpt-4o-mini',
     prompt: `Generate 3 notifications for a messages app in this context: ${context}`,
     output: Output.object({ schema: notificationSchema }),
   });

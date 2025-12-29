@@ -3,7 +3,7 @@ import { openai } from '@ai-sdk/openai';
 import { ToolLoopAgent, InferAgentUIMessage } from 'ai';
 
 export const weatherAgent = new ToolLoopAgent({
-  model: openai('gpt-4o'),
+  model: openai('gpt-4o-mini'),
   instructions: 'You are a helpful assistant.',
   tools: {
     weather: weatherTool,

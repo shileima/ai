@@ -11,7 +11,7 @@ createServer(async (req, res) => {
   switch (req.url) {
     case '/': {
       const result = streamText({
-        model: openai('gpt-4o'),
+        model: openai('gpt-4o-mini'),
         prompt: 'Invent a new holiday and describe its traditions.',
       });
 
@@ -33,7 +33,7 @@ createServer(async (req, res) => {
           });
 
           const result = streamText({
-            model: openai('gpt-4o'),
+            model: openai('gpt-4o-mini'),
             prompt: 'Invent a new holiday and describe its traditions.',
           });
 

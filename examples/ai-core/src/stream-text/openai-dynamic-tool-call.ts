@@ -21,7 +21,7 @@ function dynamicTools(): ToolSet {
 
 async function main() {
   const result = streamText({
-    model: openai('gpt-4o'),
+    model: openai('gpt-4o-mini'),
     stopWhen: stepCountIs(5),
     tools: {
       ...dynamicTools(),

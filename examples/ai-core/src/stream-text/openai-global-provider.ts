@@ -6,7 +6,7 @@ globalThis.AI_SDK_DEFAULT_PROVIDER = openai;
 
 async function main() {
   const result = streamText({
-    model: 'gpt-4o',
+    model: 'gpt-4o-mini',
     prompt: 'Invent a new holiday and describe its traditions.',
   });
 

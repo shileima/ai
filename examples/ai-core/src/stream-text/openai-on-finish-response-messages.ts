@@ -5,7 +5,7 @@ import { z } from 'zod';
 
 async function main() {
   const result = streamText({
-    model: openai('gpt-4o'),
+    model: openai('gpt-4o-mini'),
     tools: {
       weather: tool({
         description: 'Get the weather in a location',

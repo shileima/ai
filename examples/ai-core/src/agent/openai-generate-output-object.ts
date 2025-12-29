@@ -4,7 +4,7 @@ import { run } from '../lib/run';
 import { z } from 'zod';
 
 const agent = new ToolLoopAgent({
-  model: openai('gpt-4o'),
+  model: openai('gpt-4o-mini'),
   callOptionsSchema: z.object({
     strict: z.boolean(),
   }),

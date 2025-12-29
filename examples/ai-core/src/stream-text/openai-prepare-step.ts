@@ -19,7 +19,7 @@ const retrieveInformation = tool({
 
 async function main() {
   const result = streamText({
-    model: openai('gpt-4o'),
+    model: openai('gpt-4o-mini'),
     prompt: 'How many "r"s are in the word "strawberry"?',
     tools: { retrieveInformation },
     prepareStep({ stepNumber }) {

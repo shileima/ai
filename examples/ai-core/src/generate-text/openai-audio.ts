@@ -5,7 +5,7 @@ import 'dotenv/config';
 
 async function main() {
   const result = await generateText({
-    model: openai('gpt-4o-audio-preview'),
+    model: openai('gpt-4o-mini-audio-preview'),
     messages: [
       {
         role: 'user',

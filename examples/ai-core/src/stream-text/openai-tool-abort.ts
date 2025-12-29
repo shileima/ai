@@ -7,7 +7,7 @@ async function main() {
   const abortController = new AbortController();
 
   const result = streamText({
-    model: openai('gpt-4o'),
+    model: openai('gpt-4o-mini'),
     stopWhen: stepCountIs(5),
     tools: {
       currentLocation: tool({

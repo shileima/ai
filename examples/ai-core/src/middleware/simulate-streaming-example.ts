@@ -5,7 +5,7 @@ import 'dotenv/config';
 async function main() {
   const result = streamText({
     model: wrapLanguageModel({
-      model: openai('gpt-4o'),
+      model: openai('gpt-4o-mini'),
       middleware: simulateStreamingMiddleware(),
     }),
     prompt: 'What cities are in the United States?',

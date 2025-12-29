@@ -5,7 +5,7 @@ import { yourCacheMiddleware } from './your-cache-middleware';
 
 async function main() {
   const modelWithCaching = wrapLanguageModel({
-    model: openai('gpt-4o'),
+    model: openai('gpt-4o-mini'),
     middleware: yourCacheMiddleware,
   });
 

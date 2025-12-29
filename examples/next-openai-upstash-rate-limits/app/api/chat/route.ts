@@ -1,7 +1,8 @@
 import { openai } from '@ai-sdk/openai';
 import { Ratelimit } from '@upstash/ratelimit';
 import { kv } from '@vercel/kv';
-import { streamText } from 'ai';
+import { convertToModelMessages, streamText } from 'ai';
+import { UIMessage } from 'ai';
 
 // Allow streaming responses up to 30 seconds
 export const maxDuration = 30;
@@ -33,12 +34,15 @@ export async function POST(req: Request) {
   }
 
   // Extract the `messages` from the body of the request
-  const { messages } = await req.json();
+  const { messages }: { messages: UIMessage[] } = await req.json();
+
+  // Convert UI messages to Model messages
+  const modelMessages = await convertToModelMessages(messages);
 
   // Call the language model
   const result = streamText({
-    model: openai('gpt-4o'),
-    messages,
+    model: openai.chat('gpt-4o-mini'),
+    messages: modelMessages,
   });
 
   // Respond with the stream

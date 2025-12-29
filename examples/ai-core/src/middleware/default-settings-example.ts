@@ -5,7 +5,7 @@ import 'dotenv/config';
 async function main() {
   const result = await generateText({
     model: wrapLanguageModel({
-      model: openai.responses('gpt-4o'),
+      model: openai.responses('gpt-4o-mini'),
       middleware: defaultSettingsMiddleware({
         settings: {
           temperature: 0.5,

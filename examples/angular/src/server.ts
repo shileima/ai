@@ -21,7 +21,7 @@ app.post('/api/completion', async (req: Request, res: Response) => {
   const { prompt } = req.body;
 
   const result = streamText({
-    model: openai('gpt-4o'),
+    model: openai('gpt-4o-mini'),
     prompt,
   });
 
@@ -32,7 +32,7 @@ app.post('/api/analyze', express.raw(), async (req: Request, res: Response) => {
   const input = req.body.toString('utf8');
 
   const result = streamObject({
-    model: openai('gpt-4o'),
+    model: openai('gpt-4o-mini'),
     schema: z.object({
       title: z.string(),
       summary: z.string(),

@@ -1,6 +1,6 @@
 import os
 import json
-from typing import List
+from typing import List, Union, Dict, Any
 from pydantic import BaseModel
 from dotenv import load_dotenv
 from fastapi import FastAPI, Query
@@ -16,11 +16,77 @@ app = FastAPI()
 
 client = OpenAI(
     api_key=os.environ.get("OPENAI_API_KEY"),
+    base_url=os.environ.get("OPENAI_BASE_URL"),
 )
 
 
+class UIMessagePart(BaseModel):
+    type: str
+    text: str = ""
+    # Allow other fields for flexibility
+    class Config:
+        extra = "allow"
+
+
+class UIMessage(BaseModel):
+    id: str = ""
+    role: str
+    parts: List[UIMessagePart] = []
+    metadata: Dict[str, Any] = {}
+    # Allow other fields for flexibility
+    class Config:
+        extra = "allow"
+
+
 class Request(BaseModel):
-    messages: List[ClientMessage]
+    messages: List[Dict[str, Any]]  # Accept any message format
+    id: str = ""
+    trigger: str = ""
+    # Allow other fields for flexibility
+    class Config:
+        extra = "allow"
+
+
+def convert_ui_messages_to_client_messages(messages: List[Dict[str, Any]]) -> List[ClientMessage]:
+    """Convert UI messages (with parts) to ClientMessage format (with content)"""
+    client_messages = []
+    for message in messages:
+        # Handle Pydantic models
+        if isinstance(message, ClientMessage):
+            client_messages.append(message)
+            continue
+        
+        # Handle dict or UIMessage with parts
+        if isinstance(message, dict):
+            # Check if it has 'content' (ClientMessage format)
+            if 'content' in message and 'parts' not in message:
+                client_messages.append(ClientMessage(**message))
+                continue
+            
+            # Extract from parts (UIMessage format)
+            parts = message.get('parts', [])
+            role = message.get('role', 'user')
+            text_parts = []
+            for part in parts:
+                if isinstance(part, dict) and part.get('type') == 'text':
+                    text_parts.append(part.get('text', ''))
+            content = ' '.join(text_parts) if text_parts else ''
+            client_messages.append(ClientMessage(role=role, content=content))
+        elif isinstance(message, UIMessage) or (hasattr(message, 'parts') and hasattr(message, 'role')):
+            # Handle UIMessage Pydantic model
+            text_parts = []
+            for part in message.parts:
+                if part.type == 'text':
+                    text_parts.append(part.text)
+            content = ' '.join(text_parts) if text_parts else ''
+            client_messages.append(ClientMessage(role=message.role, content=content))
+        else:
+            # Fallback
+            role = getattr(message, 'role', 'user')
+            content = getattr(message, 'content', '')
+            client_messages.append(ClientMessage(role=role, content=content))
+    
+    return client_messages
 
 
 available_tools = {
@@ -28,10 +94,10 @@ available_tools = {
 }
 
 
-def stream_text(messages: List[ClientMessage], protocol: str = 'data'):
+def stream_text(messages: List[Dict[str, Any]], protocol: str = 'data'):
     stream = client.chat.completions.create(
         messages=messages,
-        model="gpt-4o",
+        model="gpt-4o-mini",
         stream=True,
         tools=[{
             "type": "function",
@@ -127,8 +193,9 @@ def stream_text(messages: List[ClientMessage], protocol: str = 'data'):
 
 @app.post("/api/chat")
 async def handle_chat_data(request: Request, protocol: str = Query('data')):
-    messages = request.messages
-    openai_messages = convert_to_openai_messages(messages)
+    # Convert UI messages (with parts) to ClientMessage format (with content)
+    client_messages = convert_ui_messages_to_client_messages(request.messages)
+    openai_messages = convert_to_openai_messages(client_messages)
 
     response = StreamingResponse(stream_text(openai_messages, protocol))
     response.headers['x-vercel-ai-data-stream'] = 'v1'

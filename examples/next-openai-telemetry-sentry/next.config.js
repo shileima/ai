@@ -1,6 +1,19 @@
+const path = require('path');
 const { withSentryConfig } = require('@sentry/nextjs');
 
-module.exports = withSentryConfig(module.exports, {
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  transpilePackages: ['@ai-sdk/react', 'ai'],
+  webpack: (config) => {
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      'ai': path.resolve(__dirname, '../../packages/ai/src/index.ts'),
+    };
+    return config;
+  },
+};
+
+module.exports = withSentryConfig(nextConfig, {
   org: process.env.SENTRY_ORG,
   project: process.env.SENTRY_PROJECT,
   // Only print logs for uploading source maps in CI

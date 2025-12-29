@@ -24,7 +24,7 @@ export async function POST(req: Request) {
 
   // Call the language model:
   const result = streamText({
-    model: openai('gpt-4o'),
+    model: openai('gpt-4o-mini'),
     messages,
     async onFinish({ text }) {
       // Cache the response text:

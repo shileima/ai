@@ -18,7 +18,7 @@ export async function POST(req: Request) {
     const zapierTools = await mcpClient.tools();
 
     const result = streamText({
-      model: openai('gpt-4o'),
+      model: openai('gpt-4o-mini'),
       messages: await convertToModelMessages(messages),
       tools: zapierTools,
       onFinish: async () => {

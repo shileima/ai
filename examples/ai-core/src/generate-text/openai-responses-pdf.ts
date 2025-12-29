@@ -5,7 +5,7 @@ import fs from 'node:fs';
 
 async function main() {
   const result = await generateText({
-    model: openai.responses('gpt-4o'),
+    model: openai.responses('gpt-4o-mini'),
     messages: [
       {
         role: 'user',

@@ -4,7 +4,7 @@ import 'dotenv/config';
 
 async function main() {
   const { text, usage } = await generateText({
-    model: openai.chat('gpt-4o'),
+    model: openai.chat('gpt-4o-mini'),
     prompt: 'Invent a new holiday and describe its traditions.',
     providerOptions: {
       openai: {

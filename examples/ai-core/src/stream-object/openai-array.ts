@@ -5,7 +5,7 @@ import { z } from 'zod';
 
 async function main() {
   const { elementStream: destinations } = streamObject({
-    model: openai('gpt-4o'),
+    model: openai('gpt-4o-mini'),
     output: 'array',
     schema: z.object({
       city: z.string(),

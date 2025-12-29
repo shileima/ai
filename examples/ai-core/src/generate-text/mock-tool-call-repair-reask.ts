@@ -50,7 +50,7 @@ async function main() {
       system,
     }) => {
       const result = await generateText({
-        model: openai('gpt-4o'),
+        model: openai('gpt-4o-mini'),
         system,
         messages: [
           ...messages,

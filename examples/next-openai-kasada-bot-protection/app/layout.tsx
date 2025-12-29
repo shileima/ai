@@ -14,9 +14,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <Toaster />
-      <KasadaClient />
-      <body>{children}</body>
+      <body>
+        <Toaster />
+        <KasadaClient />
+        {children}
+      </body>
     </html>
   );
 }

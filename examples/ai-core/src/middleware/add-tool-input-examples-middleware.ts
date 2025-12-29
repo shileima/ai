@@ -11,7 +11,7 @@ import { z } from 'zod';
 async function main() {
   const result = await generateText({
     model: wrapLanguageModel({
-      model: openai('gpt-4o'),
+      model: openai('gpt-4o-mini'),
       middleware: addToolInputExamplesMiddleware({
         prefix: 'Examples:',
         format: (example, index) =>

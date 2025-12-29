@@ -11,7 +11,7 @@ const fastify = Fastify({ logger: true });
 
 fastify.post('/', async function (_, reply) {
   const result = streamText({
-    model: openai('gpt-4o'),
+    model: openai('gpt-4o-mini'),
     prompt: 'Invent a new holiday and describe its traditions.',
   });
 
@@ -33,7 +33,7 @@ fastify.post('/stream-data', async function (_, reply) {
       });
 
       const result = streamText({
-        model: openai('gpt-4o'),
+        model: openai('gpt-4o-mini'),
         prompt: 'Invent a new holiday and describe its traditions.',
       });
 

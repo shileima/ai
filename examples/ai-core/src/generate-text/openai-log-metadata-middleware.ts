@@ -16,7 +16,7 @@ const logProviderMetadataMiddleware: LanguageModelV3Middleware = {
 async function main() {
   const { text } = await generateText({
     model: wrapLanguageModel({
-      model: openai('gpt-4o'),
+      model: openai('gpt-4o-mini'),
       middleware: logProviderMetadataMiddleware,
     }),
     providerOptions: {

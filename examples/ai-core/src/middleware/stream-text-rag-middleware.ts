@@ -6,7 +6,7 @@ import { yourRagMiddleware } from './your-rag-middleware';
 async function main() {
   const result = streamText({
     model: wrapLanguageModel({
-      model: openai('gpt-4o'),
+      model: openai('gpt-4o-mini'),
       middleware: yourRagMiddleware,
     }),
     prompt: 'What cities are in the United States?',

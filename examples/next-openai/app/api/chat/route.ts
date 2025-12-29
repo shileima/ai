@@ -12,7 +12,7 @@ export async function POST(req: Request) {
   const { messages }: { messages: UIMessage[] } = await req.json();
 
   const result = streamText({
-    model: openai('gpt-4o'),
+    model: openai.chat('gpt-4o-mini'),
     messages: await convertToModelMessages(messages),
     abortSignal: req.signal,
   });
